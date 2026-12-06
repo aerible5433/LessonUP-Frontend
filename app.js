@@ -8,6 +8,8 @@ const app = Vue.createApp({
             name: "",
             phone: "",
             submitting: false,
+            search: "",
+            searchResults: null,
             lessons: []
         }
     },
@@ -23,7 +25,12 @@ const app = Vue.createApp({
     },
     computed: {
         sortedLessons() {
-            return this.lessons.slice().sort((a, b) => {
+            var results = this.lessons.filter(lesson => {
+                return this.searchResults === null
+                    || this.searchResults.includes(lesson.id);
+            });
+
+            return results.sort((a, b) => {
                 if (a[this.sortBy] < b[this.sortBy]) {
                     return this.sortOrder === "ascending" ? -1 : 1;
                 }
@@ -46,6 +53,20 @@ const app = Vue.createApp({
         }
     },
     methods: {
+        searchLessons() {
+            var query = this.search;
+
+            fetch("http://localhost:3000/search?q=" + encodeURIComponent(query))
+                .then(response => response.json())
+                .then(data => {
+                    if (this.search === query) {
+                        this.searchResults = data.map(lesson => lesson.id);
+                    }
+                })
+                .catch(error => {
+                    console.log("Error searching lessons:", error);
+                });
+        },
         addToCart(lesson) {
             if (!this.submitting && lesson.space > 0) {
                 this.cart.push(lesson.id);

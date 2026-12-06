@@ -27,6 +27,12 @@
             </div>
 
             <div class="sorting">
+                <label for="search">Search:</label>
+
+                <input id="search" type="text" v-model="search"
+                    v-on:input="searchLessons"
+                    placeholder="Search lessons">
+
                 <label>Sort by:</label>
 
                 <select v-model="sortBy">
