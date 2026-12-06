@@ -4,6 +4,7 @@ const app = Vue.createApp({
             sortBy: "topic",
             sortOrder: "ascending",
             cart: [],
+            showCart: false,
             lessons: [
                 {id: 1, topic: "Drama", location: "Camden", price: 65, space: 5, image: "images/drama.jpg"},
                 {id: 2, topic: "Maths", location: "Hendon", price: 80, space: 5, image: "images/maths.jpg"},
@@ -32,6 +33,12 @@ const app = Vue.createApp({
 
                 return 0;
             });
+        },
+
+        cartLessons() {
+            return this.cart.map(id => {
+                return this.lessons.find(lesson => lesson.id === id);
+            });
         }
     },
 
@@ -41,6 +48,15 @@ const app = Vue.createApp({
                 this.cart.push(lesson.id);
                 lesson.space--;
             }
+        },
+
+        removeFromCart(lesson, index) {
+            this.cart.splice(index, 1);
+            lesson.space++;
+        },
+
+        toggleCart() {
+            this.showCart = !this.showCart;
         }
     }
 });
