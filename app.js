@@ -3,6 +3,7 @@ const app = Vue.createApp({
         return {
             sortBy: "topic",
             sortOrder: "ascending",
+            cart: [],
             lessons: [
                 {id: 1, topic: "Drama", location: "Camden", price: 65, space: 5, image: "images/drama.jpg"},
                 {id: 2, topic: "Maths", location: "Hendon", price: 80, space: 5, image: "images/maths.jpg"},
@@ -31,6 +32,15 @@ const app = Vue.createApp({
 
                 return 0;
             });
+        }
+    },
+
+    methods: {
+        addToCart(lesson) {
+            if (lesson.space > 0) {
+                this.cart.push(lesson.id);
+                lesson.space--;
+            }
         }
     }
 });

@@ -39,6 +39,10 @@
                 <p>Location: {{ lesson.location }}</p>
                 <p>Price: £{{ lesson.price }}</p>
                 <p>Available spaces: {{ lesson.space }}</p>
+
+                <button v-on:click="addToCart(lesson)" v-bind:disabled="lesson.space === 0">
+                    Add to cart
+                </button>
             </div>
         </div>
 

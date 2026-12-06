@@ -56,3 +56,21 @@ h1 span {
     border: 1px solid #ccc;
     border-radius: 5px;
 }
+
+button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:disabled {
+    background-color: #aaa;
+    cursor: not-allowed;
+}
+
+.lesson button {
+    width: 100%;
+}
