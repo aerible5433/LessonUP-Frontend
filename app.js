@@ -1,6 +1,8 @@
 const app = Vue.createApp({
     data() {
         return {
+            sortBy: "topic",
+            sortOrder: "ascending",
             lessons: [
                 {id: 1, topic: "Drama", location: "Camden", price: 65, space: 5, image: "images/drama.jpg"},
                 {id: 2, topic: "Maths", location: "Hendon", price: 80, space: 5, image: "images/maths.jpg"},
@@ -13,6 +15,22 @@ const app = Vue.createApp({
                 {id: 9, topic: "Information Technology", location: "Wembley", price: 100, space: 5, image: "images/it.jpg"},
                 {id: 10, topic: "Photography", location: "Enfield", price: 85, space: 5, image: "images/photography.jpg"}
             ]
+        }
+    },
+
+    computed: {
+        sortedLessons() {
+            return this.lessons.slice().sort((a, b) => {
+                if (a[this.sortBy] < b[this.sortBy]) {
+                    return this.sortOrder === "ascending" ? -1 : 1;
+                }
+
+                if (a[this.sortBy] > b[this.sortBy]) {
+                    return this.sortOrder === "ascending" ? 1 : -1;
+                }
+
+                return 0;
+            });
         }
     }
 });

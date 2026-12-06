@@ -16,8 +16,24 @@
             <p>Choose your next after-school activity from our options.</p>
         </div>
 
+        <div class="sorting">
+            <label>Sort by:</label>
+
+            <select v-model="sortBy">
+                <option value="topic">Subject</option>
+                <option value="location">Location</option>
+                <option value="price">Price</option>
+                <option value="space">Available spaces</option>
+            </select>
+
+            <select v-model="sortOrder">
+                <option value="ascending">Ascending</option>
+                <option value="descending">Descending</option>
+            </select>
+        </div>
+
         <div class="lessons">
-            <div class="lesson" v-for="lesson in lessons" :key="lesson.id">
+            <div class="lesson" v-for="lesson in sortedLessons" :key="lesson.id">
                 <img v-bind:src="lesson.image" v-bind:alt="lesson.topic">
                 <h2>{{ lesson.topic }}</h2>
                 <p>Location: {{ lesson.location }}</p>
