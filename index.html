@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LessonUP</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+
+    <div id="app">
+        <h1>LessonUP</h1>
+
+        <div v-for="lesson in lessons" :key="lesson.id">
+            <h2>{{ lesson.topic }}</h2>
+            <p>Location: {{ lesson.location }}</p>
+            <p>Price: £{{ lesson.price }}</p>
+            <p>Spaces: {{ lesson.space }}</p>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
