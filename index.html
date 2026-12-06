@@ -79,6 +79,23 @@
                 </button>
             </div>
 
+            <div class="checkout">
+                <h2>Checkout</h2>
+
+                <label for="name">Full name:</label>
+                <input id="name" type="text" v-model="name"
+                    placeholder="Enter your name">
+
+                <label for="phone">Phone number:</label>
+                <input id="phone" type="tel" v-model="phone"
+                    placeholder="Enter your phone number">
+
+                <button v-on:click="checkout"
+                    v-bind:disabled="!validCheckout">
+                    Checkout
+                </button>
+            </div>
+
         </div>
 
     </div>

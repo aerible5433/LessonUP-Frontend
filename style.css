@@ -106,3 +106,29 @@ button:disabled {
 .cart-item button {
     margin-left: auto;
 }
+
+.checkout {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    max-width: 400px;
+}
+
+.checkout label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.checkout input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+.checkout button {
+    width: 100%;
+}
