@@ -7,6 +7,7 @@ const app = Vue.createApp({
             showCart: false,
             name: "",
             phone: "",
+            submitting: false,
             lessons: []
         }
     },
@@ -40,31 +41,82 @@ const app = Vue.createApp({
         validCheckout() {
             return /^[a-zA-Z]+( [a-zA-Z]+)*$/.test(this.name)
                 && /^[0-9]+$/.test(this.phone)
-                && this.cart.length > 0;
+                && this.cart.length > 0
+                && !this.submitting;
         }
     },
     methods: {
         addToCart(lesson) {
-            if (lesson.space > 0) {
+            if (!this.submitting && lesson.space > 0) {
                 this.cart.push(lesson.id);
                 lesson.space--;
             }
         },
         removeFromCart(lesson, index) {
-            this.cart.splice(index, 1);
-            lesson.space++;
+            if (!this.submitting) {
+                this.cart.splice(index, 1);
+                lesson.space++;
+            }
         },
         toggleCart() {
             this.showCart = !this.showCart;
         },
         checkout() {
-            if (this.validCheckout) {
+            if (!this.validCheckout) {
+                return;
+            }
+
+            this.submitting = true;
+
+            var selectedLessons = [...new Set(this.cart)];
+
+            var order = {
+                name: this.name,
+                phone: this.phone,
+                lessons: selectedLessons.map(id => ({
+                    lessonId: id,
+                    space: this.cart.filter(item => item === id).length
+                }))
+            };
+
+            fetch("http://localhost:3000/orders", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify(order)
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Order failed");
+                }
+
+                return Promise.all(selectedLessons.map(id => {
+                    var lesson = this.lessons.find(item => item.id === id);
+
+                    return fetch("http://localhost:3000/lessons/" + id, {
+                        method: "PUT",
+                        headers: {"Content-Type": "application/json"},
+                        body: JSON.stringify({space: lesson.space})
+                    }).then(response => {
+                        if (!response.ok) {
+                            throw new Error("Lesson update failed");
+                        }
+                    });
+                }));
+            })
+            .then(() => {
                 alert("Your order has been submitted!");
                 this.cart = [];
                 this.name = "";
                 this.phone = "";
                 this.showCart = false;
-            }
+            })
+            .catch(error => {
+                alert("Checkout could not be completed. Check the order before retrying.");
+                console.log(error);
+            })
+            .finally(() => {
+                this.submitting = false;
+            });
         }
     }
 });
