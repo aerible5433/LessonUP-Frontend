@@ -46,6 +46,18 @@
                     <option value="ascending">Ascending</option>
                     <option value="descending">Descending</option>
                 </select>
+
+                <label for="teacher">Teacher:</label>
+
+                <select id="teacher" v-model="selectedTeacher">
+                    <option value="">All teachers</option>
+
+                    <option v-for="teacher in teachers"
+                        v-bind:key="teacher.id"
+                        v-bind:value="teacher.id">
+                        {{ teacher.firstName }} {{ teacher.lastName }}
+                    </option>
+                </select>
             </div>
 
             <div class="lessons">

@@ -10,6 +10,8 @@ const app = Vue.createApp({
             submitting: false,
             search: "",
             searchResults: null,
+            teachers: [],
+            selectedTeacher: "",
             lessons: []
         }
     },
@@ -22,6 +24,15 @@ const app = Vue.createApp({
             .catch(error => {
                 console.log("Error loading lessons:", error);
             });
+
+        fetch("http://localhost:3000/teachers")
+            .then(response => response.json())
+            .then(data => {
+                this.teachers = data;
+            })
+            .catch(error => {
+                console.log("Error loading teachers:", error);
+            });
     },
     computed: {
         sortedLessons() {
@@ -29,6 +40,18 @@ const app = Vue.createApp({
                 return this.searchResults === null
                     || this.searchResults.includes(lesson.id);
             });
+
+            if (this.selectedTeacher !== "") {
+                var teacher = this.teachers.find(item => {
+                    return item.id === this.selectedTeacher;
+                });
+
+                if (teacher) {
+                    results = results.filter(lesson => {
+                        return teacher.lessonIds.includes(lesson.id);
+                    });
+                }
+            }
 
             return results.sort((a, b) => {
                 if (a[this.sortBy] < b[this.sortBy]) {
