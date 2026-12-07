@@ -16,7 +16,7 @@ const app = Vue.createApp({
         }
     },
     created() {
-        fetch("http://localhost:3000/lessons")
+        fetch("https://lessonup-backend-m00998514.onrender.com/lessons")
             .then(response => response.json())
             .then(data => {
                 this.lessons = data;
@@ -25,7 +25,7 @@ const app = Vue.createApp({
                 console.log("Error loading lessons:", error);
             });
 
-        fetch("http://localhost:3000/teachers")
+        fetch("https://lessonup-backend-m00998514.onrender.com/teachers")
             .then(response => response.json())
             .then(data => {
                 this.teachers = data;
@@ -79,7 +79,7 @@ const app = Vue.createApp({
         searchLessons() {
             var query = this.search;
 
-            fetch("http://localhost:3000/search?q=" + encodeURIComponent(query))
+            fetch("https://lessonup-backend-m00998514.onrender.com/search?q=" + encodeURIComponent(query))
                 .then(response => response.json())
                 .then(data => {
                     if (this.search === query) {
@@ -123,7 +123,7 @@ const app = Vue.createApp({
                 }))
             };
 
-            fetch("http://localhost:3000/orders", {
+            fetch("https://lessonup-backend-m00998514.onrender.com/orders", {
                 method: "POST",
                 headers: {"Content-Type": "application/json"},
                 body: JSON.stringify(order)
@@ -136,7 +136,7 @@ const app = Vue.createApp({
                 return Promise.all(selectedLessons.map(id => {
                     var lesson = this.lessons.find(item => item.id === id);
 
-                    return fetch("http://localhost:3000/lessons/" + id, {
+                    return fetch("https://lessonup-backend-m00998514.onrender.com/lessons/" + id, {
                         method: "PUT",
                         headers: {"Content-Type": "application/json"},
                         body: JSON.stringify({space: lesson.space})
