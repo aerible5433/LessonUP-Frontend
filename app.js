@@ -1,4 +1,5 @@
 const app = Vue.createApp({
+    // Stores the data used throughout the website
     data() {
         return {
             sortBy: "topic",
@@ -15,6 +16,8 @@ const app = Vue.createApp({
             lessons: []
         }
     },
+
+    // Loads the lessons and teachers when the app starts
     created() {
         fetch("https://lessonup-backend-m00998514.onrender.com/lessons")
             .then(response => response.json())
@@ -36,11 +39,13 @@ const app = Vue.createApp({
     },
     computed: {
         sortedLessons() {
+            // Filters lessons based on the search results
             var results = this.lessons.filter(lesson => {
                 return this.searchResults === null
                     || this.searchResults.includes(lesson.id);
             });
 
+            // Shows lessons belonging to the selected teacher
             if (this.selectedTeacher !== "") {
                 var teacher = this.teachers.find(item => {
                     return item.id === this.selectedTeacher;
@@ -53,6 +58,7 @@ const app = Vue.createApp({
                 }
             }
 
+            // Sorts lessons in ascending or descending order
             return results.sort((a, b) => {
                 if (a[this.sortBy] < b[this.sortBy]) {
                     return this.sortOrder === "ascending" ? -1 : 1;
@@ -63,11 +69,15 @@ const app = Vue.createApp({
                 return 0;
             });
         },
+
+        // Finds the lesson details using the IDs in the cart
         cartLessons() {
             return this.cart.map(id => {
                 return this.lessons.find(lesson => lesson.id === id);
             });
         },
+
+        // Checks that the name and phone number are valid
         validCheckout() {
             return /^[a-zA-Z]+( [a-zA-Z]+)*$/.test(this.name)
                 && /^[0-9]+$/.test(this.phone)
@@ -76,6 +86,7 @@ const app = Vue.createApp({
         }
     },
     methods: {
+        // Sends the search query to the backend
         searchLessons() {
             var query = this.search;
 
@@ -90,21 +101,28 @@ const app = Vue.createApp({
                     console.log("Error searching lessons:", error);
                 });
         },
+
+        // Adds a lesson to the cart and reduces its available spaces
         addToCart(lesson) {
             if (!this.submitting && lesson.space > 0) {
                 this.cart.push(lesson.id);
                 lesson.space--;
             }
         },
+
+        // Removes a lesson from the cart and restores its space
         removeFromCart(lesson, index) {
             if (!this.submitting) {
                 this.cart.splice(index, 1);
                 lesson.space++;
             }
         },
+
+        // Switches between the lessons and shopping cart
         toggleCart() {
             this.showCart = !this.showCart;
         },
+
         checkout() {
             if (!this.validCheckout) {
                 return;
@@ -112,8 +130,10 @@ const app = Vue.createApp({
 
             this.submitting = true;
 
+            // Gets each selected lesson ID without duplicates
             var selectedLessons = [...new Set(this.cart)];
 
+            // Creates the order with customer details and lesson quantities
             var order = {
                 name: this.name,
                 phone: this.phone,
@@ -123,6 +143,7 @@ const app = Vue.createApp({
                 }))
             };
 
+            // Sends the order to the backend using POST
             fetch("https://lessonup-backend-m00998514.onrender.com/orders", {
                 method: "POST",
                 headers: {"Content-Type": "application/json"},
@@ -133,6 +154,7 @@ const app = Vue.createApp({
                     throw new Error("Order failed");
                 }
 
+                // Updates the remaining lesson spaces using PUT
                 return Promise.all(selectedLessons.map(id => {
                     var lesson = this.lessons.find(item => item.id === id);
 
@@ -148,6 +170,7 @@ const app = Vue.createApp({
                 }));
             })
             .then(() => {
+                // Confirms the order and clears the shopping cart
                 alert("Your order has been submitted!");
                 this.cart = [];
                 this.name = "";
@@ -164,4 +187,6 @@ const app = Vue.createApp({
         }
     }
 });
+
+// Connects the Vue app to the HTML page
 app.mount("#app");

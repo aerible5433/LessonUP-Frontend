@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <title>LessonUP</title>
+
+    <!-- Loads the stylesheet and Vue.js -->
     <link rel="stylesheet" href="style.css">
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 </head>
@@ -10,6 +12,7 @@
 
     <div id="app">
 
+        <!-- Website header and shopping cart button -->
         <header>
             <h1>Lesson<span>UP</span></h1>
 
@@ -19,6 +22,7 @@
             </button>
         </header>
 
+        <!-- Displays the lessons page when the cart is closed -->
         <div v-if="!showCart">
 
             <div class="heading">
@@ -26,6 +30,7 @@
                 <p>Choose your next after-school activity from our options.</p>
             </div>
 
+            <!-- Search and sorting options -->
             <div class="sorting">
                 <label for="search">Search:</label>
 
@@ -47,6 +52,7 @@
                     <option value="descending">Descending</option>
                 </select>
 
+                <!-- Dropdown for filtering lessons by teacher -->
                 <label for="teacher">Teacher:</label>
 
                 <select id="teacher" v-model="selectedTeacher">
@@ -60,6 +66,7 @@
                 </select>
             </div>
 
+            <!-- Loops through the lessons and displays their details -->
             <div class="lessons">
                 <div class="lesson" v-for="lesson in sortedLessons" :key="lesson.id">
                     <img v-bind:src="lesson.image" v-bind:alt="lesson.topic">
@@ -68,6 +75,7 @@
                     <p>Price: £{{ lesson.price }}</p>
                     <p>Available spaces: {{ lesson.space }}</p>
 
+                    <!-- Disables the button when no spaces are left -->
                     <button v-on:click="addToCart(lesson)"
                         v-bind:disabled="lesson.space === 0">
                         Add to cart
@@ -77,12 +85,14 @@
 
         </div>
 
+        <!-- Displays the shopping cart instead of the lessons page -->
         <div v-else class="cart">
 
             <h2>Shopping Cart</h2>
 
             <p v-if="cart.length === 0">Your shopping cart is empty.</p>
 
+            <!-- Displays each lesson added to the cart -->
             <div class="cart-item" v-for="(lesson, index) in cartLessons" :key="index">
                 <img v-bind:src="lesson.image" v-bind:alt="lesson.topic">
 
@@ -97,6 +107,7 @@
                 </button>
             </div>
 
+            <!-- Checkout form for customer details -->
             <div class="checkout">
                 <h2>Checkout</h2>
 
@@ -108,6 +119,7 @@
                 <input id="phone" type="tel" v-model="phone"
                     placeholder="Enter your phone number">
 
+                <!-- Only allows checkout when the details are valid -->
                 <button v-on:click="checkout"
                     v-bind:disabled="!validCheckout">
                     Checkout
@@ -118,6 +130,7 @@
 
     </div>
 
+    <!-- Loads the JavaScript file -->
     <script src="app.js"></script>
 
 </body>
